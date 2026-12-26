@@ -1,27 +1,26 @@
 # Troubleshooting
 
-This guide covers common problems when running IntelliAIBots locally.
+This guide covers common problems when installing or running IntelliAI Bots.
 
-## Install or build fails
+## The installer is blocked
 
-1. Use the package manager and Node version described in the README. This is a pnpm workspace, so install from the repository root.
-2. Remove stale dependencies only if the lockfile and your installed modules disagree, then install again.
-3. Read the first failing package in the output. Later errors often follow from that one.
+On Windows, SmartScreen may warn about the unsigned installer. Only continue if you downloaded it from the official releases page. On macOS, use the build that matches your Mac, and follow the README notes for unsigned builds.
 
-## The app starts but a bot does not reply
+## The app opens but no bot replies
 
-1. Compare your environment file with `.env.example` and check that required provider keys are set.
-2. Restart the server after changing environment values.
-3. Check the server logs at the time of the failed reply for provider, quota or network errors.
-4. Test with one bot and one short prompt before trying a multi bot workflow.
+1. Confirm that the engine you chose, such as Claude Code or Codex, works on its own in a terminal.
+2. Check that you are signed in to that engine, since the app uses your existing subscription.
+3. Try one bot with a short prompt before using tools, routines or multiple bots.
+4. Restart the app after changing engine settings.
 
-## Docker problems
+## A bot cannot use a tool
 
-1. Confirm that Docker is running.
-2. Check that the ports used by `compose.yaml` are free.
-3. Rebuild the images after pulling changes that touch dependencies.
-4. Read the logs for the first service that exits.
+Check the approval level for the bot. A tool may be waiting for approval, paused, or blocked by the permission mode you selected. Review the pending approval card before retrying.
+
+## Building from source fails
+
+Use Node 20 or newer and pnpm, install from the repository root, and read the first failing package in the output. Later errors often follow from that one.
 
 ## Reporting a problem
 
-Open an issue with your operating system, Node and pnpm versions, how you started the app, the bot or workflow involved, and the full error with keys and tokens removed.
+Open an issue with your operating system, app version, engine used, what you asked the bot to do, and the full error with tokens and personal data removed.
